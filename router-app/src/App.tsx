@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { NavLink, Routes, Route } from "react-router-dom";
 import { DashboardPage } from "./pages/DashboardPage";
 import { RoomsPage } from "./pages/RoomsPage";
@@ -7,7 +8,11 @@ import { RoomSensorTab } from "./pages/room/RoomSensorTab";
 import { RoomLogsTab } from "./pages/room/RoomLogsTab";
 import { RoomScenariosTab } from "./pages/room/RoomScenariosTab";
 
+export type TempUnit = 'C' | 'F';
+
 export function App(){
+  const [tempUnit, setTempUnit] = useState<TempUnit>('C');
+  
   return (
     <>
       <header>

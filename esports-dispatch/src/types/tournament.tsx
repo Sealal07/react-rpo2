@@ -13,8 +13,8 @@ export interface Match {
     stage: Stage;
     teamA: string;
     teamB: string;
-    scoreA: string;
-    scoreB: string;
+    scoreA: number;
+    scoreB: number;
     startTime: string;
     status: 'LIVE' | 'SCHEDULED' | 'FINISHED';
     refereeNote: string; //только для судейского режима

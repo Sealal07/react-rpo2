@@ -1,10 +1,12 @@
 import type { Match } from "../types/tournament";
 import { ScoreBoard } from "./ScoreBoard";
+import { RefereeControls } from "./RefereeControls";
 
 interface MatchCardProps{
     match: Match;
+    onIncrementScore: (matchId: string, team: 'A' | 'B')=>void;
 }
-export function MatchCard({ match }: MatchCardProps) {
+export function MatchCard({ match, onIncrementScore }: MatchCardProps) {
   return (
     <div style={{ 
       border: '1px solid #dfcbe1ff', 
@@ -31,6 +33,14 @@ export function MatchCard({ match }: MatchCardProps) {
       <div style={{color: '#8a648bff' }}>
         Начало: {match.startTime}
       </div>
+
+      <RefereeControls 
+        matchId={match.id}
+        teamA={match.teamA}
+        teamB={match.teamB}
+        refereeNote={match.refereeNote}
+        onIncrementScore={onIncrementScore}
+      />
     </div>
   );
 }

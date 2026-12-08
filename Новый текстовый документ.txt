@@ -53,3 +53,14 @@ npm create vite@latest
 cd router-app
 npm install
 npm install react-router-dom
+
+Пропс-дриллинг 
+useContext
+
+npm create vite@latest esports-dispatch -- --template react-ts
+cd esports-dispatch
+npm install
+
+mkdir -p src\types src\data src\context src\components 
+
+npm run dev

@@ -3,6 +3,15 @@ import { useReducer, useEffect } from "react";
 import {
     initialElementState, roomElementReducer, type RoomElementData
 } from '../../state/roomElementReducer';
+import { useSmartHome, type TempUnit } from "../../context/SmartHomeContext";
+
+function formsTemperature(cel: number, unit: TempUnit): string{
+    if (unit === 'F'){
+        const far = (cel * 9) / 5 + 32;
+        return `${far.toFixed(1)} F`; 
+    }
+    return `${cel} C`;
+}
 
 type RoomParams = {
     roomId: string;
@@ -27,6 +36,7 @@ function fetchRoomElement(roomId: string): Promise<RoomElementData>{
 }
 
 export function RoomSensorTab() {
+    const {tempUnit} = useSmartHome();
     const { roomId } = useParams<RoomParams>();
     const [state, dispatch] = useReducer(roomElementReducer, initialElementState); 
     useEffect(()=>{
@@ -71,7 +81,7 @@ export function RoomSensorTab() {
         <div>
             <h2>Датчики помещения №{roomId}</h2>
             <ul>
-                <li>Температура: {state.data.temperature}</li>
+                <li>Температура: {formsTemperature(state.data.temperature, tempUnit)}</li>
                 <li>Влажность: {state.data.humidity}%</li>
                 <li>Датчик открытия двери: закрыто</li>
             </ul>

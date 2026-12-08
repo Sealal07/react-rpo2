@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { SmartHomeProvide, useSmartHome } from "./context/SmartHomeContext";
 import { NavLink, Routes, Route } from "react-router-dom";
 import { DashboardPage } from "./pages/DashboardPage";
 import { RoomsPage } from "./pages/RoomsPage";
@@ -8,11 +8,12 @@ import { RoomSensorTab } from "./pages/room/RoomSensorTab";
 import { RoomLogsTab } from "./pages/room/RoomLogsTab";
 import { RoomScenariosTab } from "./pages/room/RoomScenariosTab";
 
-export type TempUnit = 'C' | 'F';
-
-export function App(){
-  const [tempUnit, setTempUnit] = useState<TempUnit>('C');
-  
+// внутренний компонент шапки
+function AppShell(){
+  const {
+    tempUnit, toggleTempUnit, 
+    alertBannerEnabled, toggleAlertBanner
+  } = useSmartHome();
   return (
     <>
       <header>
@@ -29,8 +30,22 @@ export function App(){
             Помещения
           </NavLink>   
         </nav>
+        <div>
+          <span>Единицы: {tempUnit === 'C' ? 'C' : 'F'}</span>
+          <button onClick={toggleTempUnit}>
+            Переключить на {tempUnit === 'C' ? 'F' : 'C'}
+          </button>
+           <button onClick={toggleAlertBanner}>
+            {alertBannerEnabled ? 'Скрыть оповещение' : 'Режим проверки'}
+          </button>
+        </div>
+        {alertBannerEnabled && (
+          <div>
+            Включен режим проверки
+          </div>
+        )}
       </header>
-      <main>
+        <main>
         <Routes>
           <Route path="/" element={<DashboardPage />} />
           <Route path="/rooms" element={<RoomsPage />} />
@@ -43,7 +58,19 @@ export function App(){
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+
     </>
+  );
+}
+
+
+export function App(){
+ 
+
+  return (
+      <SmartHomeProvide>
+        <AppShell />
+      </SmartHomeProvide>
   );
 }
 export default App;
